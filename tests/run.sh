@@ -378,8 +378,12 @@ check "net tx eth0"               'node_network_transmit_bytes_total\{device="et
 check "net rx packets eth0"       'node_network_receive_packets_total\{device="eth0"\} 100'
 check "net rx lo"                 'node_network_receive_bytes_total\{device="lo"\} 1000'
 
-# --- pressure absent ---
-refute "pressure absent (no /proc/pressure)" 'node_pressure_'
+# --- pressure (node_exporter-compatible names, microseconds -> seconds) ---
+check "pressure cpu some"         'node_pressure_cpu_waiting_seconds_total 0\.012345$'
+check "pressure memory some"      'node_pressure_memory_waiting_seconds_total 0\.006789$'
+check "pressure memory full"      'node_pressure_memory_stalled_seconds_total 0\.004321$'
+check "pressure io some"          'node_pressure_io_waiting_seconds_total 0\.001$'
+check "pressure io full"          'node_pressure_io_stalled_seconds_total 0\.0005$'
 
 # --- systemd counts (no per-unit detail) ---
 # SYSTEMD is off in the default build, so these run against the dedicated

@@ -6,6 +6,7 @@ ROOT="${1:?usage: fake_root.sh <target-dir>}"
 rm -rf "$ROOT"
 mkdir -p "$ROOT"/boot \
          "$ROOT"/proc/sys/kernel/random "$ROOT"/proc/sys/fs "$ROOT"/proc/net \
+         "$ROOT"/proc/pressure \
          "$ROOT"/sys/class/net/eth0/statistics "$ROOT"/sys/class/net/lo/statistics \
          "$ROOT"/sys/class/net/wlan0/statistics \
          "$ROOT"/sys/devices/system/cpu/cpu{0,1,2,3}/cpufreq \
@@ -60,6 +61,15 @@ mk proc/diskstats "0 0 ram0 0 0 0 0 0 0 0 0 0 0 0 0 0
 "
 
 mk proc/loadavg "0.42 0.51 0.58 1/100 1234
+"
+
+mk proc/pressure/cpu "some avg10=0.00 avg60=0.00 avg300=0.00 total=12345
+"
+mk proc/pressure/memory "some avg10=0.00 avg60=0.00 avg300=0.00 total=6789
+full avg10=0.00 avg60=0.00 avg300=0.00 total=4321
+"
+mk proc/pressure/io "some avg10=0.00 avg60=0.00 avg300=0.00 total=1000
+full avg10=0.00 avg60=0.00 avg300=0.00 total=500
 "
 
 mk proc/stat \
