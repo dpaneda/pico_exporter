@@ -1142,7 +1142,7 @@ static void collect_pressure(struct metrics *m) {
                 for (int i = 0; i < n; i++) {
                     if (has_prefix(toks[i], "total=")) {
                         metrics_line(m, "node_pressure_cpu_waiting_seconds_total",
-                                     "", mv_str(toks[i] + 6));
+                                     "", mv_dbl((double)parse_ll(toks[i] + 6) / 1e6));
                         break;
                     }
                 }
@@ -1166,9 +1166,9 @@ static void collect_pressure(struct metrics *m) {
             if (nl) *nl = 0;
             const char *kind = NULL;
             if (has_prefix(line, "some "))
-                kind = "some";
-            else if (has_prefix(line, "missing "))
-                kind = "missing";
+                kind = "waiting";
+            else if (has_prefix(line, "full "))
+                kind = "stalled";
             if (kind) {
                 char *toks[8];
                 int n = split_ws(line, toks, 8);
@@ -1181,7 +1181,8 @@ static void collect_pressure(struct metrics *m) {
                         sb_str(&mb, "_");
                         sb_str(&mb, kind);
                         sb_str(&mb, "_seconds_total");
-                        metrics_line(m, mname, "", mv_str(toks[i] + 6));
+                        metrics_line(m, mname, "",
+                                     mv_dbl((double)parse_ll(toks[i] + 6) / 1e6));
                         break;
                     }
                 }
